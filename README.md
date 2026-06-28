@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Joseph Ryan Peña — Portfolio
+
+Personal developer portfolio with a dark, terminal-aesthetic design. Built with **Next.js 16 (App Router)**, **Tailwind CSS v4**, and **TypeScript**.
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| Styling | Tailwind CSS v4 |
+| Language | TypeScript |
+| Animations | Motion (Framer Motion) |
+| Theming | next-themes (light / dark) |
+| Icons | Lucide React |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # production build
+npm run start     # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/                # App Router — layout, page, globals.css
+├── components/
+│   ├── layout/         # Navbar, Footer
+│   ├── providers/      # next-themes ThemeProvider
+│   └── ui/             # Button, Badge, Pill, BrowserFrame, ImageSlider, …
+├── config/             # siteConfig, navItems, socialLinks
+├── data/               # All content (typed) — edit here, not JSX
+├── features/           # Section components: hero, about, featured, work, contact
+├── hooks/              # use-active-section (scroll spy)
+├── lib/                # cn() utility
+└── types/              # Shared TypeScript interfaces
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing Content
 
-## Learn More
+All copy lives in `src/data/` and `src/config/` — you rarely need to touch JSX.
 
-To learn more about Next.js, take a look at the following resources:
+| What | File |
+| --- | --- |
+| Name, email, socials, CV link | `src/config/site.ts` |
+| Hero stats + About copy | `src/data/profile.ts` |
+| Skills grid | `src/data/skills.ts` |
+| Work experience timeline | `src/data/experience.ts` |
+| Education timeline | `src/data/education.ts` |
+| Featured project (TeachOS) | `src/data/projects.ts` → `featuredProject` |
+| Other projects | `src/data/projects.ts` → `otherProjects` |
+| Recognition strip | `src/data/recognition.ts` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Assets
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File | Purpose |
+| --- | --- |
+| `public/cv.pdf` | Linked from every "CV" button |
+| `public/images/portrait.jpg` | Hero portrait |
+| `public/images/teach-os/` | TeachOS slider images (`1.png`, `2.png`, …) |
+| `public/images/acadbridge/` | AcadBridge slider images |
+| `public/images/flowture/` | Flowture slider images |
 
-## Deploy on Vercel
+Styled placeholders render automatically for any missing image.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Adding Images to a Slider
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Drop numbered files (`1.png`, `2.png`, etc.) into the relevant folder under `public/images/`, then register the paths in `src/data/projects.ts`:
+
+```ts
+images: ["/images/teach-os/1.png", "/images/teach-os/2.png"],
+```
+
+## Theming
+
+Light/dark toggle via `next-themes` (dark default, class strategy). Design tokens are CSS variables in `src/app/globals.css` — the `--accent` lime green and all surface/text colors flip under the `.dark` selector.
