@@ -7,9 +7,9 @@ export const profile = {
   lastName: "Peña",
   tagline: "Full-stack developer shipping end-to-end products.",
   intro:
-    "I build web products end-to-end — from database schema to pixel-perfect UI. Currently a Junior Full Stack Developer at Offshorly Ltd., shipping React and TypeScript interfaces, FastAPI services, and AI-assisted tooling. UPLB Computer Science, Cum Laude, Batch 2025.",
+    "I build web products end-to-end — from database schema to pixel-perfect UI. Awaiting DepEd deployment as a teacher (RA 10612), and open to part-time freelance full-stack work. UPLB Computer Science, Cum Laude, Batch 2025.",
   currentlyLabel: "Currently",
-  currentlyValue: "Full Stack @ Offshorly",
+  currentlyValue: "Open to freelance work",
   portraitCaption: "~/portrait.jpg",
 };
 

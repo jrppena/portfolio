@@ -2,7 +2,7 @@ import type { ExperienceEntry } from "@/types";
 
 export const experience: ExperienceEntry[] = [
   {
-    period: "AUG 2025 — PRESENT",
+    period: "AUG 2025 — JUL 2026",
     role: "Junior Full Stack Developer",
     org: "Offshorly Ltd. · Remote",
     description:

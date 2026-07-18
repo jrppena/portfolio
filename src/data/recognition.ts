@@ -4,7 +4,7 @@ import type { RecognitionItem } from "@/types";
 export const recognition: RecognitionItem[] = [
   {
     title: "Jr. Full Stack Developer",
-    meta: "OFFSHORLY · AUG 2025 · PRESENT",
+    meta: "OFFSHORLY · AUG 2025 – JUL 2026",
     icon: Briefcase,
   },
   {
