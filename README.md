@@ -51,7 +51,7 @@ All copy lives in `src/data/` and `src/config/` — you rarely need to touch JSX
 | Skills grid | `src/data/skills.ts` |
 | Work experience timeline | `src/data/experience.ts` |
 | Education timeline | `src/data/education.ts` |
-| Featured project (TeachOS) | `src/data/projects.ts` → `featuredProject` |
+| Featured project (Eventrix) | `src/data/projects.ts` → `featuredProject` |
 | Other projects | `src/data/projects.ts` → `otherProjects` |
 | Recognition strip | `src/data/recognition.ts` |
 

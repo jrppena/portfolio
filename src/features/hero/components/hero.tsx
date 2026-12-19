@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig, socialLinks } from "@/config/site";
 import { heroStats, profile } from "@/data/profile";
+import { featuredProject } from "@/data/projects";
 
 export function Hero() {
   return (
@@ -41,7 +42,7 @@ export function Hero() {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button href="#featured" variant="primary" size="lg">
-              See TeachOS
+              See {featuredProject.name}
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button href="#work" variant="secondary" size="lg">

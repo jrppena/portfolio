@@ -1,92 +1,111 @@
 import {
-  Sparkles,
+  CreditCard,
+  QrCode,
+  ScanLine,
+  Radio,
   ShieldCheck,
-  Zap,
-  Code2,
-  KeyRound,
-  FileCheck2,
+  CalendarClock,
 } from "lucide-react";
 import type { FeaturedProject, OtherProject } from "@/types";
 
 export const featuredProject: FeaturedProject = {
-  name: "TeachOS",
-  tagline: "AI lesson-plan generation for Filipino teachers.",
+  name: "Eventrix",
+  tagline: "Award-ceremony platform, from phone checkout to the live stage queue.",
   status: "Live",
   period: "2026 — PRESENT",
   summary:
-    "A provider-agnostic AI lesson-plan platform that generates DepEd MATATAG/ILAW-compliant plans. Built over raw httpx — no vendor SDKs — dispatching to both Google Gemini 2.5 Flash and xAI Grok 3, with teachers bringing their own API key. FastAPI backend Dockerized and deployed on AWS; React 19 frontend on Vercel.",
+    "A multi-tenant award-ceremony platform built for a Philippine olympiad organizer, one subdomain per event. Parents and teachers register students for several competitions in one HitPay checkout and get an emailed QR pass per student. On ceremony day, gate staff check students in by QR scan or typed code while an emcee desk drives a realtime Socket.io queue on the venue big screen. React 18 + Vite frontend on Cloudflare; Express 5 + Drizzle + PostgreSQL backend.",
   stats: [
-    { value: "113", label: "Source Files" },
-    { value: "9", label: "Async Endpoints" },
-    { value: "2", label: "AI Providers" },
-    { value: "5+", label: "Enforced Fields" },
+    { value: "86", label: "REST Endpoints" },
+    { value: "23", label: "Postgres Tables" },
+    { value: "4", label: "User Roles" },
+    { value: "5", label: "Check-in Outcomes" },
   ],
   tags: [
-    "React 19",
+    "React 18",
     "TypeScript",
-    "FastAPI",
-    "SQLAlchemy 2.0",
-    "asyncpg",
-    "NeonDB",
+    "Vite",
+    "Tailwind",
+    "TanStack Query",
+    "Zod",
+    "Express 5",
+    "Drizzle",
+    "PostgreSQL",
+    "Socket.io",
+    "HitPay",
     "Firebase Auth",
-    "Alembic",
-    "Gemini 2.5",
-    "Grok 3",
-    "Docker",
-    "AWS",
-    "Vercel",
+    "zxing-wasm",
+    "Cloudflare",
   ],
   problem:
-    "Filipino teachers spend hours hand-formatting lesson plans to the DepEd MATATAG/ILAW standard. Generic AI tools drift from the required format and lock teachers into a single paid provider.",
+    "An olympiad awarding ceremony has to turn many separate registrations into one orderly day. Families often register several students across several competitions and need to pay once, on a phone. On the day, staff must admit only paid students at the gate and call every awardee on stage in the right order, in a crowded venue.",
   approach:
-    "Engineered a provider-agnostic generation layer over raw httpx that dispatches to Gemini 2.5 Flash and Grok 3 without vendor SDKs. A structured-prompt + post-validation pipeline overrides 5+ deterministic fields server-side, making format non-compliance impossible regardless of model drift.",
+    "Modeled the domain around the ceremony itself (event, competition, edition, subject, award) so one order can combine many competitions into a single HitPay hosted checkout, confirmed by an HMAC-verified webhook. Every paid student gets a printable XXX-XXX QR pass. Gate check-in leans on a database unique constraint, so two devices scanning the same pass at once resolve to one check-in and one \"already checked in\". Queue changes are pushed to every screen through a Socket.io room per event.",
   outcome:
-    "A fully async REST API across 9 FastAPI endpoints with zero blocking I/O, paired with a type-safe React 19 + TanStack Query v5 + Zod frontend across 113 files. Backend Dockerized and shipped to AWS; frontend deployed on Vercel. Field-name mismatch bugs eliminated via camelCase ↔ snake_case aliasing at the API boundary.",
+    "Registration and payments run in production at eventrix.live, with gate check-in, the emcee desk, and the live queue built for ceremony day. 86 REST endpoints across 8 route modules sit behind Firebase auth, per-route role guards, and per-user rate limits sized for staff sharing one venue network. Admin waives and refunds land in an audit log.",
   features: [
     {
-      icon: Sparkles,
-      title: "Provider-agnostic AI",
+      icon: CreditCard,
+      title: "One checkout, many competitions",
       description:
-        "Raw httpx dispatch to Gemini 2.5 Flash and xAI Grok 3 — no vendor SDKs, two fewer dependencies. Teachers supply their own key.",
+        "Several students, competitions, and award items in one HitPay hosted checkout. The webhook is verified with HMAC-SHA256 and a constant-time compare.",
     },
     {
-      icon: FileCheck2,
-      title: "DepEd format enforcement",
+      icon: QrCode,
+      title: "Printable QR passes",
       description:
-        "Structured prompts plus server-side post-validation override header, signatories, and session labels — compliance is guaranteed.",
+        "One XXX-XXX pass per student with no 0/O/1/I mix-ups, emailed with the receipt through MailerSend with a Resend fallback.",
     },
     {
-      icon: Zap,
-      title: "Fully async API",
+      icon: ScanLine,
+      title: "Race-safe gate check-in",
       description:
-        "9 FastAPI endpoints on SQLAlchemy 2.0 async + asyncpg. No blocking I/O — concurrent AI calls and DB writes without contention.",
+        "In-browser QR scanning with zxing-wasm or a typed code. Five explicit outcomes: ok, already checked in, unpaid, unknown, wrong event.",
     },
     {
-      icon: Code2,
-      title: "Type-safe frontend",
+      icon: Radio,
+      title: "Realtime live queue",
       description:
-        "React 19 + TypeScript across 113 files, TanStack Query v5 for server state, and Zod for runtime schema validation.",
+        "The emcee desk advances the queue in one atomic step that presents the current awardee and calls the next; Socket.io pushes the snapshot to the big screen.",
     },
     {
-      icon: KeyRound,
-      title: "Stateless auth",
+      icon: CalendarClock,
+      title: "Ceremony program & schedule",
       description:
-        "Firebase Admin SDK verifies a Bearer token on every protected route — credential storage delegated entirely to Firebase.",
+        "School batch timeslots, awarding time windows with an overrun warning, and a per-student batch override for late changes.",
     },
     {
       icon: ShieldCheck,
-      title: "Bring your own key",
+      title: "Role-based staff tools",
       description:
-        "Per-teacher API keys across either provider keep usage costs in the teacher's hands and the platform vendor-neutral.",
+        "Requestor, admin, emcee, and gate roles enforced per route. Admins create staff accounts; student search uses POST to keep names out of access logs.",
     },
   ],
-  links: [
-    { label: "Landing Page", href: "https://www.teach-os.xyz" },
-  ],
-  images: ["/images/teach-os/1.png", "/images/teach-os/2.png", "/images/teach-os/3.png"],
+  links: [{ label: "Live Site", href: "https://eventrix.live" }],
+  images: ["/images/eventrix/1.png", "/images/eventrix/2.jpg"],
 };
 
 export const otherProjects: OtherProject[] = [
+  {
+    name: "Imperium",
+    status: "LIVE",
+    domain: "imperiuminternational.org · Client build",
+    description:
+      "A self-paced course marketplace for a Philippine review center. Students pay through HitPay hosted checkout and study SCORM packages in a progress-tracked player. Course uploads are extracted by a durable DBOS workflow, certificates auto-issue as PDFs, and CASL permissions are defined once in the backend and shipped to the React frontend.",
+    tags: ["React", "TypeScript", "Express 5", "Prisma", "DBOS", "SCORM", "HitPay"],
+    href: "https://imperiuminternational.org",
+    images: ["/images/imperium/1.png"],
+  },
+  {
+    name: "TeachOS",
+    status: "LIVE",
+    domain: "teach-os.xyz · FastAPI + React",
+    description:
+      "An AI lesson-plan platform that generates DepEd MATATAG/ILAW-compliant plans for Filipino teachers. Raw httpx dispatch to Gemini 2.5 Flash and xAI Grok 3 with teachers bringing their own key, plus server-side post-validation that enforces 5+ format fields regardless of model drift. FastAPI on AWS, React 19 on Vercel.",
+    tags: ["React 19", "TypeScript", "FastAPI", "SQLAlchemy 2.0", "Gemini 2.5", "Grok 3", "AWS"],
+    href: "https://www.teach-os.xyz",
+    images: ["/images/teach-os/1.png", "/images/teach-os/2.png", "/images/teach-os/3.png"],
+  },
   {
     name: "AcadBridge",
     status: "LIVE",
